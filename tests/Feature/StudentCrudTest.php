@@ -41,7 +41,7 @@ it('creates a student', function () {
     $response = $this->post(route('students.store'), studentData());
 
     $response->assertRedirect(route('students.index'));
-    $response->assertSessionHas('success', 'Student created successfully.');
+    $response->assertSessionHas('success', 'Student Alice Student created successfully.');
 
     $this->assertDatabaseHas('students', [
         'name' => 'Alice Student',
@@ -58,7 +58,7 @@ it('shows a student', function () {
         ->assertSee('Alice Student')
         ->assertSee('alice@example.com')
         ->assertSee('12 Main Street')
-        ->assertSee('2000-05-15');
+        ->assertSee('15 May 2000');
 });
 
 it('returns 404 for a missing student', function () {
@@ -84,7 +84,7 @@ it('updates a student and allows the current email', function () {
         'address' => '99 New Road',
     ]));
 
-    $response->assertRedirect(route('students.index'));
+    $response->assertRedirect(route('students.show', $student->id));
     $response->assertSessionHas('success', 'Student updated successfully.');
 
     $this->assertDatabaseHas('students', [

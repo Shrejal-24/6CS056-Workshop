@@ -1,15 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Details</title>
-</head>
-<body>
-    <h1>Student Details</h1>
+@extends('layouts.app')
+
+@section('title', 'Student Details')
+
+@section('content')
+    <h2>Student Details</h2>
 
     <p>
-        <a href="{{ route('students.edit', $student->id) }}">Edit Student</a> |
+        <a href="{{ route('students.edit', $student) }}">Edit Student</a> |
         <a href="{{ route('students.index') }}">Back to Students</a>
     </p>
 
@@ -36,8 +33,11 @@
         </tr>
         <tr>
             <th>Date of Birth</th>
-            <td>{{ $student->date_of_birth ? $student->date_of_birth->format('Y-m-d') : 'N/A' }}</td>
+            <td>{{ $student->date_of_birth ? $student->date_of_birth->format('d M Y') : 'N/A' }}</td>
+        </tr>
+        <tr>
+            <th>Age</th>
+            <td>{{ $student->age ?? 'Not available' }}</td>
         </tr>
     </table>
-</body>
-</html>
+@endsection

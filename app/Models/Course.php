@@ -15,9 +15,17 @@ class Course extends Model
         'is_active',
     ];
 
-    protected $casts = [
-        'duration' => 'integer',
-        'fee' => 'decimal:2',
-        'is_active' => 'boolean',
-    ];
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'duration' => 'integer',
+            'fee' => 'decimal:2',
+            'is_active' => 'boolean',
+        ];
+    }
 }

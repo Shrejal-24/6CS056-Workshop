@@ -1,16 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Courses</title>
-</head>
-<body>
-    <h1>Courses</h1>
+@extends('layouts.app')
 
-    @if (session('success'))
-        <p style="color: green;">{{ session('success') }}</p>
-    @endif
+@section('title', 'Courses')
+
+@section('content')
+    <h2>Courses</h2>
 
     <p>
         <a href="{{ route('courses.create') }}">Create Course</a>
@@ -38,9 +31,9 @@
                     <td>{{ $course->difficulty }}</td>
                     <td>{{ $course->is_active ? 'Active' : 'Inactive' }}</td>
                     <td>
-                        <a href="{{ route('courses.show', $course->id) }}">View</a>
-                        <a href="{{ route('courses.edit', $course->id) }}">Edit</a>
-                        <form action="{{ route('courses.destroy', $course->id) }}" method="POST" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this course?');">
+                        <a href="{{ route('courses.show', $course) }}">View</a>
+                        <a href="{{ route('courses.edit', $course) }}">Edit</a>
+                        <form action="{{ route('courses.destroy', $course) }}" method="POST" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this course?');">
                             @csrf
                             @method('DELETE')
                             <button type="submit">Delete</button>
@@ -54,5 +47,4 @@
             @endforelse
         </tbody>
     </table>
-</body>
-</html>
+@endsection

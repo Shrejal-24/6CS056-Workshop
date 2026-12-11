@@ -126,7 +126,7 @@ it('updates a course', function () {
         'is_active' => '0',
     ]));
 
-    $response->assertRedirect(route('courses.index'));
+    $response->assertRedirect(route('courses.show', $course->id));
     $response->assertSessionHas('success', 'Course updated successfully.');
 
     $this->assertDatabaseHas('courses', [

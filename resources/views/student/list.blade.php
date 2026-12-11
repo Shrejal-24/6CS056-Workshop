@@ -1,16 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Students</title>
-</head>
-<body>
-    <h1>Students</h1>
+@extends('layouts.app')
 
-    @if (session('success'))
-        <p style="color: green;">{{ session('success') }}</p>
-    @endif
+@section('title', 'Students')
+
+@section('content')
+    <h2>Students</h2>
 
     <p>
         <a href="{{ route('students.create') }}">Create Student</a>
@@ -34,9 +27,9 @@
                     <td>{{ $student->email }}</td>
                     <td>{{ $student->phone }}</td>
                     <td>
-                        <a href="{{ route('students.show', $student->id) }}">View</a>
-                        <a href="{{ route('students.edit', $student->id) }}">Edit</a>
-                        <form action="{{ route('students.destroy', $student->id) }}" method="POST" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this student?');">
+                        <a href="{{ route('students.show', $student) }}">View</a>
+                        <a href="{{ route('students.edit', $student) }}">Edit</a>
+                        <form action="{{ route('students.destroy', $student) }}" method="POST" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this student?');">
                             @csrf
                             @method('DELETE')
                             <button type="submit">Delete</button>
@@ -50,5 +43,4 @@
             @endforelse
         </tbody>
     </table>
-</body>
-</html>
+@endsection

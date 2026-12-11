@@ -1,15 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Course Details</title>
-</head>
-<body>
-    <h1>Course Details</h1>
+@extends('layouts.app')
+
+@section('title', 'Course Details')
+
+@section('content')
+    <h2>Course Details</h2>
 
     <p>
-        <a href="{{ route('courses.edit', $course->id) }}">Edit Course</a> |
+        <a href="{{ route('courses.edit', $course) }}">Edit Course</a> |
         <a href="{{ route('courses.index') }}">Back to Courses</a>
     </p>
 
@@ -51,5 +48,4 @@
             <td>{{ $course->updated_at?->format('Y-m-d H:i:s') ?? 'N/A' }}</td>
         </tr>
     </table>
-</body>
-</html>
+@endsection
