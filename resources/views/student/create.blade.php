@@ -1,0 +1,44 @@
+@extends('layouts.app')
+
+@section('title', 'Create Student')
+
+@section('content')
+    <h2>Create Student</h2>
+
+    <p>
+        <a href="{{ route('students.index') }}">Back to Students</a>
+    </p>
+
+    @include('partials.errors')
+
+    <form action="{{ route('students.store') }}" method="POST">
+        @csrf
+
+        <p>
+            <label for="name">Name</label><br>
+            <input type="text" id="name" name="name" value="{{ old('name') }}" required>
+        </p>
+
+        <p>
+            <label for="email">Email</label><br>
+            <input type="email" id="email" name="email" value="{{ old('email') }}" required>
+        </p>
+
+        <p>
+            <label for="phone">Phone</label><br>
+            <input type="tel" id="phone" name="phone" value="{{ old('phone') }}" required>
+        </p>
+
+        <p>
+            <label for="address">Address</label><br>
+            <textarea id="address" name="address" rows="4" cols="40">{{ old('address') }}</textarea>
+        </p>
+
+        <p>
+            <label for="date_of_birth">Date of Birth</label><br>
+            <input type="date" id="date_of_birth" name="date_of_birth" value="{{ old('date_of_birth') }}">
+        </p>
+
+        <button type="submit">Create Student</button>
+    </form>
+@endsection
