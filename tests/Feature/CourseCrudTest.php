@@ -1,9 +1,15 @@
 <?php
 
 use App\Models\Course;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
+
+beforeEach(function () {
+    $this->user = User::factory()->create();
+    $this->actingAs($this->user);
+});
 
 function courseData(array $overrides = []): array
 {
@@ -72,8 +78,8 @@ it('creates an inactive course when is_active is absent', function () {
 });
 
 it('lists courses with active status', function () {
-    Course::create(courseData());
-    Course::create(courseData([
+    $this->user->courses()->create(courseData());
+    $this->user->courses()->create(courseData([
         'name' => 'Advanced Laravel',
         'difficulty' => 'Hard',
         'is_active' => false,
@@ -88,7 +94,7 @@ it('lists courses with active status', function () {
 });
 
 it('shows a course', function () {
-    $course = Course::create(courseData());
+    $course = $this->user->courses()->create(courseData());
 
     $this->get(route('courses.show', $course->id))
         ->assertOk()
@@ -106,7 +112,7 @@ it('returns 404 for a missing course', function () {
 });
 
 it('shows the edit form with existing values', function () {
-    $course = Course::create(courseData());
+    $course = $this->user->courses()->create(courseData());
 
     $this->get(route('courses.edit', $course->id))
         ->assertOk()
@@ -116,7 +122,7 @@ it('shows the edit form with existing values', function () {
 });
 
 it('updates a course', function () {
-    $course = Course::create(courseData());
+    $course = $this->user->courses()->create(courseData());
 
     $response = $this->put(route('courses.update', $course->id), courseData([
         'name' => 'Advanced Laravel',
@@ -140,7 +146,7 @@ it('updates a course', function () {
 });
 
 it('deletes a course', function () {
-    $course = Course::create(courseData());
+    $course = $this->user->courses()->create(courseData());
 
     $response = $this->delete(route('courses.destroy', $course->id));
 

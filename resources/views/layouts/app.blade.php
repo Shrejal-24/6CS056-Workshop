@@ -3,16 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Workshop 2')</title>
+    <title>@yield('title', 'Workshop 4')</title>
 </head>
 <body>
     <header>
-        <h1>Workshop 2 &mdash; MVC</h1>
+        <h1>Training Institute &mdash; Workshop 4</h1>
 
-        <nav>
-            <a href="{{ route('students.index') }}">Students</a> |
-            <a href="{{ route('courses.index') }}">Courses</a>
-        </nav>
+        <x-navbar />
     </header>
 
     @if (session('success'))
