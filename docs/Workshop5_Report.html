@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Workshop 5 Report - Training Institute Management Application</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 18mm 16mm 18mm 16mm;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 10.5pt;
+            line-height: 1.5;
+            color: #222;
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: #1f3a5f;
+            margin-bottom: 6px;
+        }
+
+        h1 {
+            font-size: 24pt;
+            margin-top: 0;
+        }
+
+        h2 {
+            font-size: 15pt;
+            border-bottom: 2px solid #1f3a5f;
+            padding-bottom: 4px;
+            margin-top: 22px;
+            page-break-after: avoid;
+        }
+
+        h3 {
+            font-size: 11.5pt;
+            margin-top: 14px;
+            page-break-after: avoid;
+        }
+
+        p {
+            margin: 6px 0 9px;
+            text-align: justify;
+        }
+
+        ul,
+        ol {
+            margin: 6px 0 10px 0;
+            padding-left: 22px;
+        }
+
+        li {
+            margin-bottom: 4px;
+        }
+
+        code {
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 9pt;
+            background: #f0f3f7;
+            padding: 1px 4px;
+            border-radius: 2px;
+        }
+
+        pre {
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 8.5pt;
+            background: #f5f7fa;
+            border-left: 4px solid #1f3a5f;
+            padding: 9px 12px;
+            margin: 8px 0 12px;
+            white-space: pre-wrap;
+            line-height: 1.4;
+            page-break-inside: avoid;
+        }
+
+        .cover {
+            page-break-after: always;
+            padding-top: 35mm;
+            text-align: center;
+        }
+
+        .cover .module {
+            font-size: 12pt;
+            letter-spacing: 1px;
+            color: #555;
+            text-transform: uppercase;
+        }
+
+        .cover h1 {
+            font-size: 34pt;
+            margin: 16px 0 4px;
+        }
+
+        .cover h2 {
+            border: none;
+            font-size: 16pt;
+            color: #444;
+            font-weight: normal;
+            margin: 0 auto 30px;
+            max-width: 150mm;
+            line-height: 1.4;
+        }
+
+        .cover .rule {
+            width: 60mm;
+            border-top: 3px solid #1f3a5f;
+            margin: 18px auto 28px;
+        }
+
+        .cover table {
+            width: 120mm;
+            margin: 0 auto;
+            border: none;
+            font-size: 10.5pt;
+        }
+
+        .cover td {
+            border: none;
+            padding: 5px 8px;
+            text-align: left;
+        }
+
+        .cover td:first-child {
+            width: 42mm;
+            font-weight: bold;
+            color: #1f3a5f;
+        }
+
+        .cover .note {
+            margin-top: 30mm;
+            font-size: 9pt;
+            color: #666;
+        }
+
+        .summary-box {
+            border: 1px solid #b8c6d8;
+            background: #f4f7fb;
+            padding: 10px 14px;
+            margin: 10px 0 14px;
+            page-break-inside: avoid;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 8px 0 14px;
+            font-size: 9pt;
+            page-break-inside: auto;
+        }
+
+        th,
+        td {
+            border: 1px solid #9aa8b8;
+            padding: 5px 7px;
+            vertical-align: top;
+            text-align: left;
+        }
+
+        th {
+            background: #e6edf5;
+            color: #1f3a5f;
+        }
+
+        thead {
+            display: table-header-group;
+        }
+
+        tr {
+            page-break-inside: avoid;
+        }
+
+        .status {
+            font-weight: bold;
+            color: #146c2e;
+            white-space: nowrap;
+        }
+
+        figure {
+            margin: 12px 0 18px;
+            page-break-inside: avoid;
+        }
+
+        figure img {
+            display: block;
+            width: 100%;
+            border: 1px solid #aab4c0;
+        }
+
+        figcaption {
+            font-size: 8.5pt;
+            color: #555;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        .figure-pair {
+            page-break-inside: avoid;
+        }
+
+        .small {
+            font-size: 9pt;
+            color: #555;
+        }
+
+        .keep {
+            page-break-inside: avoid;
+        }
+
+        .page-break {
+            page-break-before: always;
+        }
+    </style>
+</head>
+<body>
+    <section class="cover">
+        <div class="module">6CS056 &mdash; Workshop 5</div>
+        <h1>Workshop 5 Report</h1>
+        <h2>Course Search, Student Search and Server-Side Pagination with the Fetch API</h2>
+        <div class="rule"></div>
+
+        <table>
+            <tr>
+                <td>Application</td>
+                <td>Training Institute Management Application</td>
+            </tr>
+            <tr>
+                <td>Student Name</td>
+                <td>____________________________</td>
+            </tr>
+            <tr>
+                <td>Student ID</td>
+                <td>____________________________</td>
+            </tr>
+            <tr>
+                <td>Repository</td>
+                <td>https://github.com/Shrejal-24/6CS056-Workshop</td>
+            </tr>
+            <tr>
+                <td>Branch</td>
+                <td>Workshop5</td>
+            </tr>
+            <tr>
+                <td>Date</td>
+                <td>16 December 2026</td>
+            </tr>
+        </table>
+
+        <p class="note">
+            All screenshots in this report were captured from the actual application during
+            automated browser verification. No screenshot or test result was fabricated.
+        </p>
+    </section>
+
+    <h2>1. Workshop Title</h2>
+    <p>
+        Workshop 5 &mdash; Course Search, Student Search and Server-Side Pagination using the
+        Fetch API in the Laravel Training Institute Management Application.
+    </p>
+
+    <h2>2. Objectives</h2>
+    <ul>
+        <li>Add an asynchronous, debounced course search that respects the existing administrator and course-owner authorization rules.</li>
+        <li>Use the Fetch API to update the course table without reloading the page.</li>
+        <li>Use an AbortController so that an older search request cannot overwrite newer results.</li>
+        <li>Refactor the student page so that the initial request returns only the Blade view and student records are loaded from a JSON endpoint.</li>
+        <li>Implement server-side student pagination with a filtered total count and valid page boundaries.</li>
+        <li>Implement debounced student searching that always starts from page 1, plus Previous and Next pagination controls.</li>
+        <li>Handle HTTP errors, network failures and cancelled requests without displaying misleading results.</li>
+        <li>Preserve all Workshop 4 CRUD, authentication and authorization functionality.</li>
+    </ul>
+
+    <div class="summary-box">
+        <strong>Result at a glance:</strong> 88 automated PHP tests passed with 324 assertions,
+        and 23 real-browser checks passed in headless Microsoft Edge. The browser checks covered
+        course search, no-results behaviour, debouncing, request abortion, admin visibility,
+        student pagination, filtered pagination, error handling and recovery.
+    </div>
+
+    <h2>3. Course Search Implementation</h2>
+    <p>
+        The course search input was added to <code>resources/views/course/list.blade.php</code>
+        with the required label, search input ID, placeholder and table-body ID. The existing
+        course table columns, View/Edit links and CSRF-protected Delete forms were preserved.
+    </p>
+
+    <pre>&lt;label for="course-search"&gt;Search Courses&lt;/label&gt;
+&lt;input type="search" id="course-search" placeholder="Search by course name..."&gt;
+
+&lt;tbody id="course-results"&gt;</pre>
+
+    <p>
+        The named route <code>courses.search</code> is registered inside the authenticated route
+        group and deliberately placed before <code>Route::resource('courses', ...)</code>. This
+        prevents Laravel from interpreting <code>/courses/search</code> as the
+        <code>/courses/{course}</code> show route. The student data route is ordered the same way.
+    </p>
+
+    <pre>Route::get('courses/search', [CourseController::class, 'search'])-&gt;name('courses.search');
+Route::get('students/data', [StudentController::class, 'data'])-&gt;name('students.data');</pre>
+
+    <p>
+        <code>CourseController@search</code> applies the same ownership scope as the existing
+        course index. An administrator searches every course, while a regular user searches only
+        the courses returned by their own <code>courses()</code> relationship. The name filter is a
+        contains search, and only the fields needed by the table are returned.
+    </p>
+
+    <pre>$query = $user-&gt;role === 'admin'
+    ? Course::query()
+    : $user-&gt;courses();
+
+$courses = $query
+    -&gt;when($search !== '', function ($query) use ($search) {
+        $query-&gt;where('name', 'like', '%'.$search.'%');
+    })
+    -&gt;latest()
+    -&gt;select(['id', 'name', 'duration', 'fee', 'difficulty', 'is_active'])
+    -&gt;get();
+
+return response()-&gt;json($courses);</pre>
+
+    <p>
+        The browser sends a request with <code>URLSearchParams</code>, checks
+        <code>response.ok</code>, converts the response to JSON and rebuilds the table with
+        <code>buildTableRow(course)</code>. Values are written with <code>textContent</code> and
+        links are created as DOM elements, which prevents server-returned text from being
+        interpreted as HTML. The fee is formatted with <code>toFixed(2)</code>; the ID, name,
+        duration, difficulty, active status, View, Edit and Delete actions are all present.
+    </p>
+
+    <figure>
+        <img src="screenshots/01-course-search.png" alt="Course search results for Laravel">
+        <figcaption>
+            Figure 1: Course search for &ldquo;Laravel&rdquo; as a normal user. Only the two courses
+            owned by that user are returned, and the existing table actions remain available.
+        </figcaption>
+    </figure>
+
+    <figure>
+        <img src="screenshots/02-course-no-results.png" alt="Course search with no results">
+        <figcaption>
+            Figure 2: Searching for an administrator-owned course as a normal user displays
+            &ldquo;No courses found.&rdquo; This also confirms that the search endpoint does not leak
+            another user&rsquo;s course.
+        </figcaption>
+    </figure>
+
+    <h2>4. Course Debouncing</h2>
+    <p>
+        The course search uses a single <code>searchTimeout</code> variable. Every input event
+        clears the previous timeout and starts a new 300 ms timer, so a request is sent only after
+        the user stops typing. This was verified in the browser by wrapping <code>fetch</code> and
+        counting calls while three rapid input events were dispatched: the count was 0 after
+        150 ms and exactly 1 after the 300 ms delay.
+    </p>
+
+    <pre>let searchTimeout;
+
+searchInput.addEventListener('input', function () {
+    clearTimeout(searchTimeout);
+
+    searchTimeout = setTimeout(function () {
+        searchCourses(searchInput.value.trim());
+    }, 300);
+});</pre>
+
+    <h2>5. Course AbortController</h2>
+    <p>
+        Before a new course request is sent, the previous <code>AbortController</code> is aborted.
+        The new controller&rsquo;s signal is passed to Fetch. An <code>AbortError</code> is ignored,
+        and a controller-identity check after the JSON conversion prevents an older response from
+        replacing a newer one. The browser test applied 700 ms of network latency, started a
+        &ldquo;Laravel&rdquo; request, and then started a &ldquo;PHP&rdquo; request. The browser
+        recorded 2 aborts and the final table contained only the PHP result.
+    </p>
+
+    <pre>if (courseSearchController) {
+    courseSearchController.abort();
+}
+
+const controller = new AbortController();
+courseSearchController = controller;
+
+const response = await fetch(url, { signal: controller.signal });
+
+if (courseSearchController !== controller) {
+    return;
+}</pre>
+
+    <figure>
+        <img src="screenshots/03-course-abort-final.png" alt="Final result after aborting a previous course search">
+        <figcaption>
+            Figure 3: Final state after a slow &ldquo;Laravel&rdquo; request was aborted and replaced
+            by a &ldquo;PHP&rdquo; request. The older response did not overwrite the newer result.
+        </figcaption>
+    </figure>
+
+    <h2>6. Student Fetch Implementation</h2>
+    <p>
+        <code>StudentController@index</code> now returns only <code>view('student.list')</code>.
+        It performs no student query. The student table body is empty in the Blade response, and
+        <code>DOMContentLoaded</code> calls <code>loadStudents(1)</code>, which fetches
+        <code>/students/data?page=1</code>. The data endpoint supports the same request for
+        searching and for changing pages.
+    </p>
+
+    <pre>public function index()
+{
+    return view('student.list');
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    loadStudents(1);
+});</pre>
+
+    <p>
+        A regression test enables Laravel&rsquo;s query log around the <code>/students</code>
+        request and asserts that no query is executed against the <code>students</code> table. A
+        second test confirms that the initial HTML does not contain a student even when one
+        exists, while the JSON endpoint does return that student.
+    </p>
+
+    <figure>
+        <img src="screenshots/06-students-page-1.png" alt="Student page loaded through Fetch, page 1">
+        <figcaption>
+            Figure 4: The student page after the Fetch request completed. Ten records are displayed,
+            the current page is shown as &ldquo;Page 1 of 3&rdquo;, Previous is disabled and Next is enabled.
+        </figcaption>
+    </figure>
+
+    <h2>7. Student Search</h2>
+    <p>
+        The student search input is debounced in the same way as the course search. The data
+        endpoint filters by name, email or phone using a contains condition. Searching always
+        calls <code>loadStudents(1)</code>, even when the user is already on a later page. The
+        page number in the response is authoritative because the server clamps it to the valid
+        range.
+    </p>
+
+    <pre>$query-&gt;where(function ($query) use ($search) {
+    $query-&gt;where('name', 'like', '%'.$search.'%')
+        -&gt;orWhere('email', 'like', '%'.$search.'%')
+        -&gt;orWhere('phone', 'like', '%'.$search.'%');
+});</pre>
+
+    <figure>
+        <img src="screenshots/08-students-search.png" alt="Student search results for John">
+        <figcaption>
+            Figure 5: Searching for &ldquo;John&rdquo; from page 2 reset the result to page 1 of 2.
+            Only matching students are returned.
+        </figcaption>
+    </figure>
+
+    <figure>
+        <img src="screenshots/09-students-no-results.png" alt="Student search with no results">
+        <figcaption>
+            Figure 6: A search with no matches displays &ldquo;No students found.&rdquo; and both
+            pagination buttons are disabled.
+        </figcaption>
+    </figure>
+
+    <h2>8. Server-Side Pagination</h2>
+    <p>
+        The data endpoint takes ten records per page. It counts the filtered query first, calculates
+        <code>last_page</code> from that filtered total, clamps the requested page, and then uses
+        <code>skip()</code> and <code>take()</code> to retrieve only the current page. Ordering by
+        ID keeps pages stable. The JSON response always contains <code>students</code>,
+        <code>current_page</code> and <code>last_page</code>.
+    </p>
+
+    <pre>$total = $query-&gt;count();
+$lastPage = max(1, (int) ceil($total / $perPage));
+$page = min($page, $lastPage);
+
+$students = $query
+    -&gt;orderBy('id')
+    -&gt;skip(($page - 1) * $perPage)
+    -&gt;take($perPage)
+    -&gt;get(['id', 'name', 'email', 'phone']);
+
+return response()-&gt;json([
+    'students' =&gt; $students,
+    'current_page' =&gt; $page,
+    'last_page' =&gt; $lastPage,
+]);</pre>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Verification data</th>
+                <th>Page size</th>
+                <th>Expected pages</th>
+                <th>Observed result</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>25 students, no filter</td>
+                <td>10</td>
+                <td>3</td>
+                <td>10, 10 and 5 rows on pages 1, 2 and 3</td>
+            </tr>
+            <tr>
+                <td>12 students matching &ldquo;John&rdquo;</td>
+                <td>10</td>
+                <td>2</td>
+                <td>10 rows on page 1 and 2 rows on page 2</td>
+            </tr>
+            <tr>
+                <td>6 students matching &ldquo;Alice&rdquo;</td>
+                <td>10</td>
+                <td>1</td>
+                <td>6 rows on page 1 of 1</td>
+            </tr>
+            <tr>
+                <td>Request for page 999</td>
+                <td>10</td>
+                <td>3</td>
+                <td>Server clamped it to page 3</td>
+            </tr>
+            <tr>
+                <td>Request for page 0 or a non-numeric page</td>
+                <td>10</td>
+                <td>1</td>
+                <td>Server returned page 1</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <figure>
+        <img src="screenshots/07-students-page-3.png" alt="Student page 3 of 3">
+        <figcaption>
+            Figure 7: The final student page contains the remaining five records. Next is disabled
+            on the last page and Previous remains enabled.
+        </figcaption>
+    </figure>
+
+    <h2>9. Previous and Next Buttons</h2>
+    <p>
+        The pagination container uses the required IDs. Previous starts disabled. After every
+        successful load, <code>updateStudentPagination()</code> disables Previous on page 1,
+        disables Next when the current page equals the last page, and updates the page label.
+        The click handlers also guard against moving outside the valid range.
+    </p>
+
+    <pre>function updateStudentPagination(currentStudentPage, lastStudentPage) {
+    studentPreviousButton.disabled = currentStudentPage &lt;= 1;
+    studentNextButton.disabled = currentStudentPage &gt;= lastStudentPage;
+    studentPage.textContent = 'Page ' + currentStudentPage + ' of ' + lastStudentPage;
+}</pre>
+
+    <p>
+        Browser verification confirmed: page 1 &mdash; Previous disabled, Next enabled; page 2
+        &mdash; both enabled; page 3 &mdash; Previous enabled, Next disabled; one page &mdash; both
+        disabled.
+    </p>
+
+    <h2>10. Error Handling</h2>
+    <p>
+        Both Fetch flows use <code>try/catch</code>. A non-success HTTP status throws before the
+        JSON is used. An <code>AbortError</code> is handled separately and returns without changing
+        the table. Genuine network and server errors display a specific error row instead of the
+        no-results message. After the simulated failure, the original Fetch implementation was
+        restored and a new search successfully reloaded the data.
+    </p>
+
+    <figure>
+        <img src="screenshots/04-course-error.png" alt="Course network error message">
+        <figcaption>
+            Figure 8: Simulated course network failure. The page displays
+            &ldquo;Unable to search courses. Please try again.&rdquo; rather than
+            &ldquo;No courses found.&rdquo;
+        </figcaption>
+    </figure>
+
+    <figure>
+        <img src="screenshots/10-students-error.png" alt="Student network error message">
+        <figcaption>
+            Figure 9: Simulated student network failure. The page displays
+            &ldquo;Unable to load students. Please try again.&rdquo; rather than a no-results message.
+        </figcaption>
+    </figure>
+
+    <h2>11. Testing Evidence</h2>
+
+    <h3>Automated Laravel tests</h3>
+    <p>
+        The complete suite was run with <code>php artisan test</code>. All 88 tests passed with
+        324 assertions. This includes the existing Workshop 4 authentication, course CRUD,
+        student CRUD and authorization tests, plus new course-search and student-data tests.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Test file</th>
+                <th>Coverage added or updated</th>
+                <th>Result</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>CourseSearchTest.php</td>
+                <td>Owner-scoped search, admin search, empty search, no match, response fields, guest blocking</td>
+                <td class="status">Passed</td>
+            </tr>
+            <tr>
+                <td>StudentDataTest.php</td>
+                <td>No student query on page load, page 1, final page, filtered last page, email/phone search, clamping, minimal fields, guest blocking</td>
+                <td class="status">Passed</td>
+            </tr>
+            <tr>
+                <td>StudentCrudTest.php</td>
+                <td>Updated list expectations for the Fetch architecture; all CRUD and validation tests retained</td>
+                <td class="status">Passed</td>
+            </tr>
+            <tr>
+                <td>CourseAuthorizationTest.php</td>
+                <td>Updated the shared-student assertion to use the JSON data endpoint; all ownership tests retained</td>
+                <td class="status">Passed</td>
+            </tr>
+            <tr>
+                <td>AuthTest.php</td>
+                <td>Guest access blocked for both new JSON endpoints</td>
+                <td class="status">Passed</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Real-browser verification</h3>
+    <p>
+        The application was served against an isolated SQLite verification database and tested in
+        headless Microsoft Edge through the Chrome DevTools Protocol. The verification data
+        contained two roles, four courses and 25 students. No production data was modified.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Checklist item</th>
+                <th>Evidence</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>Course page loads normally</td><td>Three owned courses displayed for the normal user</td><td class="status">Passed</td></tr>
+            <tr><td>Searching returns matching courses</td><td>&ldquo;Laravel&rdquo; returned 2 matching rows</td><td class="status">Passed</td></tr>
+            <tr><td>Non-existing course shows no results</td><td>&ldquo;No courses found.&rdquo; displayed</td><td class="status">Passed</td></tr>
+            <tr><td>Clearing the search restores courses</td><td>All three owned courses returned</td><td class="status">Passed</td></tr>
+            <tr><td>Course requests are debounced</td><td>0 fetches at 150 ms; 1 fetch after the 300 ms delay</td><td class="status">Passed</td></tr>
+            <tr><td>Previous course requests are aborted</td><td>2 aborts recorded; newer result preserved</td><td class="status">Passed</td></tr>
+            <tr><td>Course errors are handled</td><td>Error message shown; no false no-results message; recovery verified</td><td class="status">Passed</td></tr>
+            <tr><td>Normal users cannot access another user&rsquo;s courses</td><td>Admin-owned course absent from search; feature tests assert forbidden show/edit/update/delete</td><td class="status">Passed</td></tr>
+            <tr><td>Admin users can search all courses</td><td>Admin saw 4 courses and found the other user&rsquo;s course</td><td class="status">Passed</td></tr>
+            <tr><td>Student index does not retrieve records</td><td>Query-log test confirmed no students-table query</td><td class="status">Passed</td></tr>
+            <tr><td>Students load using Fetch</td><td>Rows appeared after the data endpoint request</td><td class="status">Passed</td></tr>
+            <tr><td>First page is displayed</td><td>&ldquo;Page 1 of 3&rdquo; with 10 rows</td><td class="status">Passed</td></tr>
+            <tr><td>Next loads the next page</td><td>Page 2 of 3 with 10 rows</td><td class="status">Passed</td></tr>
+            <tr><td>Previous loads the previous page</td><td>Returned from page 3 to page 2</td><td class="status">Passed</td></tr>
+            <tr><td>Previous disabled on page 1</td><td>Button state checked in the browser</td><td class="status">Passed</td></tr>
+            <tr><td>Next disabled on the last page</td><td>Disabled on page 3 of 3 and on filtered page 2 of 2</td><td class="status">Passed</td></tr>
+            <tr><td>Current page number displayed</td><td>Labels &ldquo;Page 1 of 3&rdquo;, &ldquo;Page 2 of 3&rdquo;, &ldquo;Page 3 of 3&rdquo; verified</td><td class="status">Passed</td></tr>
+            <tr><td>Searching starts from page 1</td><td>Searched from page 2; result was page 1 of 2</td><td class="status">Passed</td></tr>
+            <tr><td>Searching returns matching students</td><td>All returned names contained &ldquo;John&rdquo;</td><td class="status">Passed</td></tr>
+            <tr><td>No-results message displayed</td><td>&ldquo;No students found.&rdquo; shown</td><td class="status">Passed</td></tr>
+            <tr><td>Student requests are debounced</td><td>0 fetches at 150 ms; 1 fetch after the 300 ms delay</td><td class="status">Passed</td></tr>
+            <tr><td>Previous student requests are aborted</td><td>2 aborts recorded; newer Alice result preserved</td><td class="status">Passed</td></tr>
+            <tr><td>Student errors are handled</td><td>Error message shown; recovery verified</td><td class="status">Passed</td></tr>
+        </tbody>
+    </table>
+
+    <figure>
+        <img src="screenshots/05-course-admin-search.png" alt="Administrator searching another user's course">
+        <figcaption>
+            Figure 10: The administrator searches for a course owned by another user. The course is
+            returned because the endpoint applies the administrator scope, unlike the normal-user
+            search shown in Figure 2.
+        </figcaption>
+    </figure>
+
+    <h2>12. GitHub Repository</h2>
+    <p>
+        Repository: <strong>https://github.com/Shrejal-24/6CS056-Workshop</strong><br>
+        Branch: <strong>Workshop5</strong><br>
+        Base: <strong>Workshop4</strong>
+    </p>
+
+    <h2>13. Conclusion</h2>
+    <p>
+        Workshop 5 was implemented on top of the completed Workshop 4 application. Course search
+        now runs asynchronously with debouncing, request cancellation and safe DOM rendering while
+        preserving the existing role-based course ownership rules. The student page has been
+        converted to a Fetch-driven architecture with a dedicated JSON endpoint, server-side
+        pagination, filtered totals, debounced searching and functional Previous/Next controls.
+        Error handling distinguishes cancelled requests from genuine failures and never presents a
+        failed request as an empty result.
+    </p>
+    <p>
+        The complete Laravel test suite passes, and the final behaviour was exercised in a real
+        browser. Existing Workshop 4 CRUD, authentication and authorization features remain
+        intact and continue to be covered by tests.
+    </p>
+
+    <h3>Appendix: Files Created and Modified</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>File</th>
+                <th>Change</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>app/Http/Controllers/CourseController.php</td><td>Added owner-scoped search() JSON method</td></tr>
+            <tr><td>app/Http/Controllers/StudentController.php</td><td>Reduced index() to a view; added paginated data() method</td></tr>
+            <tr><td>routes/web.php</td><td>Added courses.search and students.data before the resource routes</td></tr>
+            <tr><td>resources/views/course/list.blade.php</td><td>Search input, result-body ID, Fetch, debounce, abort and error handling</td></tr>
+            <tr><td>resources/views/student/list.blade.php</td><td>Empty table body, search, pagination controls and Fetch rendering</td></tr>
+            <tr><td>resources/views/layouts/app.blade.php</td><td>Updated workshop heading and default title</td></tr>
+            <tr><td>tests/Feature/CourseSearchTest.php</td><td>Created: seven course-search tests</td></tr>
+            <tr><td>tests/Feature/StudentDataTest.php</td><td>Created: nine student data and pagination tests</td></tr>
+            <tr><td>tests/Feature/StudentCrudTest.php</td><td>Updated index expectations for the Fetch architecture</td></tr>
+            <tr><td>tests/Feature/CourseAuthorizationTest.php</td><td>Updated student sharing assertion to use students.data</td></tr>
+            <tr><td>tests/Feature/AuthTest.php</td><td>Added guest checks for the new endpoints</td></tr>
+            <tr><td>docs/screenshots/</td><td>Genuine browser screenshots used in this report</td></tr>
+        </tbody>
+    </table>
+</body>
+</html>

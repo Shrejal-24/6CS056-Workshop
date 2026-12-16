@@ -188,8 +188,12 @@ it('keeps students shared between authenticated users', function () {
 
     $this->actingAs($userB)
         ->get(route('students.index'))
+        ->assertOk();
+
+    $this->actingAs($userB)
+        ->getJson(route('students.data'))
         ->assertOk()
-        ->assertSee('Shared Student');
+        ->assertJsonFragment(['name' => 'Shared Student']);
 
     $this->actingAs($userB)->get(route('students.show', $student))->assertOk();
     $this->actingAs($userB)->get(route('students.edit', $student))->assertOk();

@@ -188,6 +188,8 @@ it('redirects guests from protected routes to the login page', function (string 
 ]);
 
 it('blocks guests from other protected course and student endpoints', function () {
+    $this->get(route('courses.search'))->assertRedirect(route('login'));
+    $this->get(route('students.data'))->assertRedirect(route('login'));
     $this->get(route('courses.show', 1))->assertRedirect(route('login'));
     $this->get(route('courses.edit', 1))->assertRedirect(route('login'));
     $this->delete(route('courses.destroy', 1))->assertRedirect(route('login'));

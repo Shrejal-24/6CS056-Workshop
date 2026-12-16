@@ -21,19 +21,27 @@ function studentData(array $overrides = []): array
     ], $overrides);
 }
 
-it('shows the empty student list', function () {
+it('shows the student page shell without rendering records', function () {
     $this->get(route('students.index'))
         ->assertOk()
-        ->assertSee('No students found.');
+        ->assertSee('id="student-search"', false)
+        ->assertSee('<tbody id="student-table-body"></tbody>', false)
+        ->assertSee('id="student-pagination"', false);
 });
 
-it('lists students', function () {
+it('lists students through the data endpoint', function () {
     Student::create(studentData());
 
     $this->get(route('students.index'))
         ->assertOk()
-        ->assertSee('Alice Student')
-        ->assertSee('alice@example.com');
+        ->assertDontSee('Alice Student');
+
+    $this->getJson(route('students.data'))
+        ->assertOk()
+        ->assertJsonPath('students.0.name', 'Alice Student')
+        ->assertJsonPath('students.0.email', 'alice@example.com')
+        ->assertJsonPath('current_page', 1)
+        ->assertJsonPath('last_page', 1);
 });
 
 it('shows the create form', function () {

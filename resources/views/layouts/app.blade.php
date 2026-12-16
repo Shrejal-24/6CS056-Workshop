@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Workshop 4')</title>
+    <title>@yield('title', 'Workshop 5')</title>
 </head>
 <body>
     <header>
-        <h1>Training Institute &mdash; Workshop 4</h1>
+        <h1>Training Institute &mdash; Workshop 5</h1>
 
         <x-navbar />
     </header>

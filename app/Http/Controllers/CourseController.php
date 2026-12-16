@@ -27,6 +27,33 @@ class CourseController extends Controller
     }
 
     /**
+     * Return the courses the current user is allowed to see as JSON.
+     *
+     * The same ownership scope as index() is applied here, so a regular
+     * user can never use the search endpoint to read another user's data.
+     */
+    public function search(Request $request)
+    {
+        $search = trim((string) $request->query('search', ''));
+
+        $user = $request->user();
+
+        $query = $user->role === 'admin'
+            ? Course::query()
+            : $user->courses();
+
+        $courses = $query
+            ->when($search !== '', function ($query) use ($search) {
+                $query->where('name', 'like', '%'.$search.'%');
+            })
+            ->latest()
+            ->select(['id', 'name', 'duration', 'fee', 'difficulty', 'is_active'])
+            ->get();
+
+        return response()->json($courses);
+    }
+
+    /**
      * Show the form for creating a new course.
      */
     public function create()
