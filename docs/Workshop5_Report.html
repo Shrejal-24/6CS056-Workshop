@@ -279,10 +279,12 @@
     </ul>
 
     <div class="summary-box">
-        <strong>Result at a glance:</strong> 88 automated PHP tests passed with 324 assertions,
-        and 23 real-browser checks passed in headless Microsoft Edge. The browser checks covered
+        <strong>Result at a glance:</strong> 94 automated PHP tests passed with 349 assertions,
+        and 35 real-browser checks passed in headless Microsoft Edge. The browser checks covered
         course search, no-results behaviour, debouncing, request abortion, admin visibility,
-        student pagination, filtered pagination, error handling and recovery.
+        student pagination, filtered pagination, error handling and recovery, the professional
+        dashboard UI, sequential student numbering (S.N.), delete-and-renumber behaviour and
+        mobile responsiveness.
     </div>
 
     <h2>3. Course Search Implementation</h2>
@@ -594,9 +596,9 @@ return response()-&gt;json([
 
     <h3>Automated Laravel tests</h3>
     <p>
-        The complete suite was run with <code>php artisan test</code>. All 88 tests passed with
-        324 assertions. This includes the existing Workshop 4 authentication, course CRUD,
-        student CRUD and authorization tests, plus new course-search and student-data tests.
+        The complete suite was run with <code>php artisan test</code>. All 94 tests passed with
+        349 assertions. This includes the existing Workshop 4 authentication, course CRUD,
+        student CRUD and authorization tests, plus new course-search, student-data and dashboard tests.
     </p>
 
     <table>
@@ -687,14 +689,70 @@ return response()-&gt;json([
         </figcaption>
     </figure>
 
-    <h2>12. GitHub Repository</h2>
+    <h2>12. Professional UI/UX Upgrade and Student S.N. Numbering</h2>
+    <p>
+        On top of the Workshop 5 functionality, the application was restyled as a modern SaaS
+        admin dashboard using the existing Tailwind CSS (v4) setup and reusable Blade/CSS
+        component classes in <code>resources/css/app.css</code>: a dark navy sidebar with icons,
+        active-page highlighting and a mobile off-canvas drawer; a sticky top bar; stat cards;
+        modern tables, search fields, pagination, forms and buttons; and loading, empty and
+        error states throughout. A real dashboard (<code>GET /dashboard</code>) shows database
+        counts only — total students, total courses and active courses — with course counts
+        scoped exactly like the course index (administrators see all courses, regular users only
+        their own). All required IDs (<code>#course-search</code>, <code>#course-results</code>,
+        <code>#student-search</code>, <code>#student-table-body</code>, <code>#student-pagination</code>,
+        <code>#student-previous</code>, <code>#student-next</code>, <code>#student-page</code>),
+        debouncing, AbortController handling and authorization are unchanged.
+    </p>
+    <p>
+        The student table&rsquo;s first column now shows <strong>S.N.</strong> — a sequential row
+        number — instead of the database ID. The data endpoint returns <code>per_page</code> and
+        <code>total</code> alongside <code>students</code>, <code>current_page</code> and
+        <code>last_page</code>, so the client computes
+        <code>(current_page &minus; 1) &times; per_page + index + 1</code>: page 1 shows 1&ndash;10,
+        page 2 shows 11&ndash;20, and searched results restart at 1. Database IDs are untouched and
+        still used for every View, Edit and Delete URL. Deleting from the listing now uses Fetch:
+        the row is removed server-side, the current page is reloaded through the same data
+        endpoint, numbering re-sequences automatically, and if the last page becomes empty the
+        clamped response lands on the previous available page. Normal (non-Fetch) delete
+        submissions keep the original redirect behaviour.
+    </p>
+
+    <figure>
+        <img src="screenshots/11-dashboard-ui.png" alt="Dashboard with real student and course counts">
+        <figcaption>Figure 11: The dashboard shows real database counts (25 students; 3 courses and 2 active for the signed-in normal user).</figcaption>
+    </figure>
+
+    <figure>
+        <img src="screenshots/13-students-sn-page1.png" alt="Student table showing sequential S.N. numbering">
+        <figcaption>Figure 12: Student list in the new UI. The first column is S.N. (1, 2, 3&hellip;), not the database ID.</figcaption>
+    </figure>
+
+    <figure>
+        <img src="screenshots/14-students-after-deletes.png" alt="Student list after deletions with renumbered rows">
+        <figcaption>Figure 13: After deleting the last page&rsquo;s students one by one, the list automatically stepped back to the previous page with correct numbering.</figcaption>
+    </figure>
+
+    <figure>
+        <img src="screenshots/16-students-mobile.png" alt="Student list on a mobile viewport">
+        <figcaption>Figure 14: Mobile layout — off-canvas sidebar, stacking header and internally scrolling table with no page-level horizontal overflow.</figcaption>
+    </figure>
+
+    <p>
+        Browser verification additionally confirmed: S.N. continues 11&ndash;20 on page 2 and
+        21&ndash;25 on page 3; deleting a row re-sequences the page; after deleting database ID 1,
+        S.N. 1 points to database ID 2 with View href <code>/students/2</code>; searched results
+        restart at 1 and continue across filtered pages; and no console errors occur.
+    </p>
+
+    <h2>13. GitHub Repository</h2>
     <p>
         Repository: <strong>https://github.com/Shrejal-24/6CS056-Workshop</strong><br>
         Branch: <strong>Workshop5</strong><br>
         Base: <strong>Workshop4</strong>
     </p>
 
-    <h2>13. Conclusion</h2>
+    <h2>14. Conclusion</h2>
     <p>
         Workshop 5 was implemented on top of the completed Workshop 4 application. Course search
         now runs asynchronously with debouncing, request cancellation and safe DOM rendering while
@@ -726,7 +784,12 @@ return response()-&gt;json([
             <tr><td>resources/views/student/list.blade.php</td><td>Empty table body, search, pagination controls and Fetch rendering</td></tr>
             <tr><td>resources/views/layouts/app.blade.php</td><td>Updated workshop heading and default title</td></tr>
             <tr><td>tests/Feature/CourseSearchTest.php</td><td>Created: seven course-search tests</td></tr>
-            <tr><td>tests/Feature/StudentDataTest.php</td><td>Created: nine student data and pagination tests</td></tr>
+            <tr><td>tests/Feature/StudentDataTest.php</td><td>Created: student data, pagination, S.N. metadata and JSON-delete tests</td></tr>
+            <tr><td>tests/Feature/DashboardTest.php</td><td>Created: dashboard counts, scoping and guest blocking</td></tr>
+            <tr><td>app/Http/Controllers/DashboardController.php</td><td>Created: real, owner-scoped dashboard counts</td></tr>
+            <tr><td>resources/css/app.css</td><td>Tailwind v4 design system: sidebar, cards, tables, forms, pagination, states</td></tr>
+            <tr><td>resources/views/layouts/app.blade.php, components/navbar.blade.php, dashboard.blade.php, welcome.blade.php</td><td>SaaS sidebar layout, navigation and dashboard pages</td></tr>
+            <tr><td>resources/views/course/*, student/*, auth/*, partials/errors.blade.php, errors/403.blade.php</td><td>Restyled listings (incl. student S.N. + Fetch delete), forms, details and auth pages</td></tr>
             <tr><td>tests/Feature/StudentCrudTest.php</td><td>Updated index expectations for the Fetch architecture</td></tr>
             <tr><td>tests/Feature/CourseAuthorizationTest.php</td><td>Updated student sharing assertion to use students.data</td></tr>
             <tr><td>tests/Feature/AuthTest.php</td><td>Added guest checks for the new endpoints</td></tr>

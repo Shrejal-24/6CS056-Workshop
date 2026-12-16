@@ -53,6 +53,10 @@ class StudentController extends Controller
             'students' => $students,
             'current_page' => $page,
             'last_page' => $lastPage,
+            // Per-page size/total let the client compute sequential
+            // numbering (S.N.) across pages without using database IDs.
+            'per_page' => $perPage,
+            'total' => $total,
         ]);
     }
 
@@ -107,9 +111,18 @@ class StudentController extends Controller
     /**
      * Remove the specified student from storage.
      */
-    public function destroy(Student $student)
+    public function destroy(Student $student, Request $request)
     {
         $student->delete();
+
+        // The student listing deletes via Fetch so it can reload the
+        // current page (and renumber S.N.) without a full page reload.
+        // Normal form submissions keep the original redirect behaviour.
+        if ($request->expectsJson()) {
+            return response()->json([
+                'message' => 'Student deleted successfully.',
+            ]);
+        }
 
         return redirect()
             ->route('students.index')

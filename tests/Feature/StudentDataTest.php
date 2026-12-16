@@ -144,6 +144,51 @@ it('returns only the student fields needed by the table', function () {
     ]);
 });
 
+it('provides per-page metadata so the client can number rows sequentially', function () {
+    foreach (range(1, 25) as $index) {
+        createDataStudent($index);
+    }
+
+    $pageTwo = $this->getJson(route('students.data', ['page' => 2]))->assertOk();
+
+    // S.N. on this page starts at (2 - 1) * 10 + 1 = 11 while the
+    // underlying database IDs are preserved for View/Edit/Delete links.
+    expect($pageTwo->json('per_page'))->toBe(10);
+    expect($pageTwo->json('total'))->toBe(25);
+    expect($pageTwo->json('current_page'))->toBe(2);
+    expect($pageTwo->json('students.0.id'))->toBe(11);
+});
+
+it('shows the S.N. heading instead of a database ID column', function () {
+    $this->get(route('students.index'))
+        ->assertOk()
+        ->assertSee('<th scope="col">S.N.</th>', false)
+        ->assertDontSee('<th scope="col">ID</th>', false);
+});
+
+it('deletes via JSON for fetch clients and clamps an emptied last page', function () {
+    foreach (range(1, 21) as $index) {
+        createDataStudent($index);
+    }
+
+    $lastStudent = Student::query()->latest('id')->first();
+
+    $this->deleteJson(route('students.destroy', $lastStudent->id))
+        ->assertOk()
+        ->assertJsonPath('message', 'Student deleted successfully.');
+
+    expect(Student::query()->find($lastStudent->id))->toBeNull();
+
+    // Asking for the now-emptied page 3 clamps to page 2 so the refreshed
+    // list never shows an empty page while records remain.
+    $response = $this->getJson(route('students.data', ['page' => 3]))->assertOk();
+
+    expect($response->json('current_page'))->toBe(2);
+    expect($response->json('last_page'))->toBe(2);
+    expect($response->json('students'))->toHaveCount(10);
+    expect($response->json('total'))->toBe(20);
+});
+
 it('blocks guests from the student data endpoint', function () {
     auth()->logout();
 
