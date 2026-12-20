@@ -17,7 +17,7 @@
 
     @include('partials.errors')
 
-    <form action="{{ route('courses.store') }}" method="POST" class="card p-6 sm:p-8">
+    <form action="{{ route('courses.store') }}" method="POST" class="card mx-auto w-full max-w-3xl p-6 sm:p-8">
         @csrf
 
         <div class="mb-5">

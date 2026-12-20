@@ -8,7 +8,7 @@
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body>
+<body class="flex min-h-screen flex-col bg-gray-50">
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
     @auth
@@ -46,7 +46,7 @@
 
                 <form action="{{ route('logout') }}" method="POST" class="mt-4">
                     @csrf
-                    <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-control border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-white/20 hover:bg-white/10 hover:text-white">
+                    <button type="submit" class="flex w-full cursor-pointer items-center justify-center gap-2 rounded-control border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-white/20 hover:bg-white/10 hover:text-white">
                         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" /></svg>
                         Logout
                     </button>
@@ -54,7 +54,7 @@
             </div>
         </aside>
 
-        <div class="min-h-screen lg:pl-64">
+        <div class="flex min-h-screen w-full flex-1 flex-col lg:pl-64">
             <header class="sticky top-0 z-20 border-b border-line bg-white/90 backdrop-blur">
                 <div class="flex items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
                     <button type="button" class="icon-btn lg:hidden" data-sidebar-open aria-label="Open navigation">
@@ -62,12 +62,12 @@
                     </button>
                     <div class="min-w-0">
                         <h1 class="truncate text-base font-bold text-ink">@yield('page-heading', 'Training Institute')</h1>
-                        <p class="hidden text-xs text-muted sm:block">Workshop 5 &middot; Training Institute Management System</p>
+                        <p class="hidden text-xs text-muted sm:block">Workshop 6 &middot; Training Institute Management System</p>
                     </div>
                 </div>
             </header>
 
-            <main id="main-content" class="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+            <main id="main-content" class="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
                 @if (session('success'))
                     <div class="alert alert-success" role="status">
                         <svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
@@ -77,6 +77,8 @@
 
                 @yield('content')
             </main>
+
+            <x-footer />
         </div>
     @else
         <header class="border-b border-line bg-white">
@@ -97,7 +99,7 @@
             </div>
         </header>
 
-        <main id="main-content" class="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
+        <main id="main-content" class="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
             @if (session('success'))
                 <div class="alert alert-success" role="status">
                     <svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
@@ -107,6 +109,8 @@
 
             @yield('content')
         </main>
+
+        <x-footer />
     @endauth
 
     <script>

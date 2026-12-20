@@ -4,7 +4,7 @@
     $isActive = fn (string $prefix) => str_starts_with($current, $prefix) ? ' is-active' : '';
 @endphp
 
-<nav class="space-y-1" aria-label="Primary">
+<nav class="flex flex-col gap-1" aria-label="Primary">
     <p class="px-3 pb-2 pt-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">Menu</p>
 
     <a href="{{ route('dashboard') }}" class="sidebar-link{{ $isActive('dashboard') }}" @if(str_starts_with($current, 'dashboard')) aria-current="page" @endif>
