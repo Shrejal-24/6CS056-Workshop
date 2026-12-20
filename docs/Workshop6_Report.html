@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Workshop 6 — Styling a Laravel Application with Tailwind CSS</title>
+<style>
+  @page { margin: 18mm 16mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1f2937; line-height: 1.55; margin: 0 auto; max-width: 900px; padding: 24px; }
+  h1 { font-size: 26px; border-bottom: 3px solid #2563eb; padding-bottom: 8px; }
+  h2 { font-size: 19px; color: #1e3a8a; margin-top: 28px; }
+  h3 { font-size: 15px; margin-top: 18px; }
+  p, li { font-size: 14px; }
+  code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+  pre { background: #111827; color: #f9fafb; padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-size: 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 10px 0; }
+  th, td { border: 1px solid #d1d5db; padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #eff6ff; }
+  figure { margin: 14px 0; page-break-inside: avoid; }
+  figure img { width: 100%; border: 1px solid #d1d5db; border-radius: 8px; }
+  figcaption { font-size: 12px; color: #6b7280; margin-top: 5px; text-align: center; }
+  .mobile-img { width: 320px; margin: 0 auto; display: block; }
+  .meta { color: #6b7280; font-size: 13px; }
+  .ok { color: #047857; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<h1>Workshop 6: Styling a Laravel Application with Tailwind CSS</h1>
+<p class="meta">Project: Laravel Training Institute Management System &middot; Branch: <code>Workshop6</code> &middot; Stack: Laravel 13, PHP 8.3, Tailwind CSS v4, Vite 8</p>
+
+<h2>1. Objective</h2>
+<p>To style the existing Laravel Training Institute Management System using Tailwind CSS v4 utility classes — configuring the CSS entry point, styling the shared layout, navigation, footer, alerts, buttons, forms, listing pages, detail pages and authentication pages — while preserving all existing backend functionality, routes, components and JavaScript interactions. The application must also be fully responsive (mobile, tablet and desktop).</p>
+
+<h2>2. Introduction</h2>
+<p>The project already used Tailwind CSS v4 from Workshop 5, which had introduced a sidebar-based application shell and a component layer in <code>resources/css/app.css</code> (classes such as <code>.btn</code>, <code>.form-input</code> and <code>.data-table</code> defined with Tailwind's <code>@apply</code> directive). Pulling this design out and replacing it with a plain generated template would have destroyed working functionality, so Workshop 6 was completed by <strong>auditing every page against the workshop requirements, keeping the existing Tailwind architecture, and filling the genuine gaps</strong>: a shared-application footer, a full-height flex layout, pointer cursors on buttons, width-limited form panels, and responsive two-column detail pages. No routes, form actions, field names, IDs, JavaScript hooks, models or database structures were changed.</p>
+
+<h2>3. Tailwind CSS Configuration</h2>
+<p>The CSS entry point <code>resources/css/app.css</code> begins with the Tailwind v4 import and source directives required by the workshop:</p>
+<pre>@import "tailwindcss";
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';</pre>
+<p>The last two <code>@source</code> lines (application views and JavaScript) were retained from Workshop 5 so Tailwind also scans Blade templates directly. No <code>tailwind.config.js</code> was created — Tailwind v4 is configured CSS-first with the existing <code>@theme</code> block. The shared layout (<code>resources/views/layouts/app.blade.php</code>) already contained the Vite directive and it was not duplicated:</p>
+<pre>@vite(['resources/css/app.css', 'resources/js/app.js'])</pre>
+<p>Verification: Node.js v26.14.0 / npm 11.21.3 were used, <code>npm install</code> completed (103 packages, 0 vulnerabilities), and a temporary test heading (<code>&lt;h1 class="text-3xl font-bold text-blue-600"&gt;Tailwind CSS is working!&lt;/h1&gt;</code>) was added to the welcome page, compiled with <code>npm run build</code> and confirmed present in the built CSS. The temporary heading was then removed and the project rebuilt.</p>
+
+<h2>4. Shared Layout Styling</h2>
+<p>The layout body is now a full-height vertical flex container with a light background, and the main content area expands and is centred with a maximum width and responsive padding (Task 2):</p>
+<pre>&lt;body class="flex min-h-screen flex-col bg-gray-50"&gt;
+&lt;div class="flex min-h-screen w-full flex-1 flex-col lg:pl-64"&gt;   (authenticated shell)
+&lt;main class="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8"&gt;</pre>
+<p>Both the authenticated (sidebar) shell and the guest header layout share the same background, content width (<code>max-w-7xl</code>), spacing and <code>&lt;x-footer /&gt;</code> footer, so every page has a consistent structure and the footer stays at the bottom on short pages. The header strap line was updated from “Workshop 5” to “Workshop 6”.</p>
+
+<h2>5. Navigation and Footer Styling</h2>
+<p><strong>Navigation.</strong> The existing Workshop 5 sidebar navigation (<code>resources/views/components/navbar.blade.php</code>) already provides a dark background (<code>bg-navy-900</code>), light text, prominent application branding, hover effects and highlighted active links (the active route name is detected in PHP and given the <code>is-active</code> style, with <code>aria-current="page"</code>). For Workshop 6 the link container was changed from <code>space-y-1</code> to <code>flex flex-col gap-1</code>. On mobile the sidebar becomes a slide-over panel opened from the hamburger button (with backdrop and Escape-to-close, all pre-existing JavaScript preserved); on desktop it is fixed horizontally accessible at all times. The logout button in the sidebar footer was given a pointer cursor. No authentication directives, route names or navigation logic were changed.</p>
+<p><strong>Footer.</strong> A footer component did not previously exist, so <code>resources/views/components/footer.blade.php</code> was created following the existing navbar component pattern:</p>
+<pre>&lt;footer class="border-t border-gray-200 bg-gray-50 px-4 py-5 text-center text-sm text-gray-500 sm:px-6 lg:px-8"&gt;
+    &lt;p&gt;&amp;copy; {{ date('Y') }} Training Institute Management System. All rights reserved.&lt;/p&gt;
+&lt;/footer&gt;</pre>
+<p>It is rendered in both the authenticated and guest layouts (see screenshots).</p>
+
+<h2>6. Button and Alert Styling</h2>
+<p>Buttons already used the Tailwind-based <code>.btn</code> component classes (<code>.btn-primary</code>: blue background, white text, padding, rounded corners, darker blue on hover; <code>.btn-secondary</code> for Cancel/Back). Rather than discarding this working Tailwind component layer, Workshop 6 completed it to meet the workshop specification by adding <code>cursor-pointer</code> to <code>.btn</code> and <code>.pagination-btn</code>. Button types, form actions and JavaScript behaviour were not changed.</p>
+<p>Alerts (<code>.alert-success</code> / <code>.alert-error</code>) already provide padding, rounded corners, a subtle border and a green success style, driven by the existing session-message check in the layout and the validation summary in <code>partials/errors.blade.php</code>. Screenshot 11 shows both the summary alert and per-field messages working together.</p>
+
+<h2>7. Form and Validation Styling</h2>
+<p>Text inputs, selects and textareas use the shared Tailwind component classes <code>.form-input</code>, <code>.form-select</code> and <code>.form-textarea</code> (full width, white background, border, rounded corners, padding, visible focus ring), with labels above inputs and red validation messages below the relevant field via the existing <code>@error</code> directives — all preserved. The project does not have separate <code>form-input</code>/<code>form-select</code> Blade components, so the fields are styled directly in each form, consistently.</p>
+<p>The remaining gap was that the course and student create/edit forms stretched to the full content width. Each form panel in <code>course/create</code>, <code>course/edit</code>, <code>student/create</code> and <code>student/edit</code> is now a centred white panel with a comfortable maximum width:</p>
+<pre>&lt;form class="card mx-auto w-full max-w-3xl p-6 sm:p-8" …&gt;</pre>
+<p>Invalid submission was tested in the browser: submitting the empty Create Course form displays the error summary alert plus a red message and red border under every invalid field (Screenshot 11).</p>
+
+<h2>8. Course and Student Listing Styling</h2>
+<p>Both listing pages already matched the workshop requirements and were verified rather than rewritten: page title and description, a prominent primary “Create Course / Create Student” button, the table inside a white card panel, muted table-head background, padded cells, subtle row borders, row hover highlighting, and consistent View/Edit/Delete action links. Tables are mobile-first: they sit in an <code>overflow-x-auto</code> container with <code>min-w-[720px]</code>, so on narrow screens they scroll horizontally inside the card with readable, non-wrapping content (Screenshot 13). Existing loops, search inputs, pagination and all IDs/JavaScript hooks are unchanged.</p>
+<figure><img src="screenshots/workshop6/05-courses-desktop.png"><figcaption>Figure 1 — Course listing (desktop): white panel, muted header row, hover rows, primary action.</figcaption></figure>
+<figure><img class="mobile-img" src="screenshots/workshop6/13-courses-mobile.png"><figcaption>Figure 2 — Course listing (mobile, 390px): the table scrolls horizontally inside its card; no page overflow.</figcaption></figure>
+
+<h2>9. Course and Student Detail Page Styling</h2>
+<p>The detail pages previously displayed records in a table. They were converted to the responsive card/grid layout required by the workshop — single column on mobile, two columns from the <code>md:</code> breakpoint, muted labels with prominent values, all original fields and badges preserved:</p>
+<pre>&lt;div class="card mx-auto w-full max-w-3xl rounded-lg border p-6 shadow-sm sm:p-8"&gt;
+    &lt;div class="grid grid-cols-1 gap-5 md:grid-cols-2"&gt; … &lt;/div&gt;
+&lt;/div&gt;</pre>
+<figure><img src="screenshots/workshop6/08-course-detail-desktop.png"><figcaption>Figure 3 — Course detail (desktop): two-column grid, muted labels, difficulty/status badges, Edit/Back actions.</figcaption></figure>
+<figure><img src="screenshots/workshop6/17-course-detail-tablet.png"><figcaption>Figure 4 — Course detail (tablet, 768px).</figcaption></figure>
+
+<h2>10. Authentication Page Styling</h2>
+<p>The login and register pages already used centred white panels (<code>mx-auto w-full max-w-md</code>) with border, rounded corners, shadow, padding, consistent inputs and buttons, and cross-links between the two pages. They were verified against the workshop requirements and left functionally untouched; authentication routes, CSRF fields and input names are unchanged. Successful login (redirect to the course list with a green “Logged in successfully.” alert) and logout (“Logged out successfully.” alert) were exercised in the browser during testing.</p>
+<figure><img src="screenshots/workshop6/02-login-desktop.png"><figcaption>Figure 5 — Login page (desktop).</figcaption></figure>
+<figure><img class="mobile-img" src="screenshots/workshop6/12-login-mobile.png"><figcaption>Figure 6 — Login page (mobile, 390px): panel fills the available width with screen-edge spacing.</figcaption></figure>
+
+<h2>11. Responsive Design Implementation</h2>
+<p>All pages use mobile-first utilities: unprefixed classes for the smallest screens, then <code>sm:</code>, <code>md:</code>, <code>lg:</code> and <code>xl:</code> variants where needed (e.g. <code>grid-cols-1 sm:grid-cols-2 xl:grid-cols-3</code> on the dashboard, <code>flex-col md:flex-row</code>-style header wrapping, the collapsible sidebar below <code>lg</code>, and horizontal table scrolling). An automated browser check measured <code>scrollWidth</code> vs <code>innerWidth</code> for 10 pages at mobile (390px), tablet (768px) and desktop (1440px) widths — <strong>30 of 30 checks passed with no horizontal page overflow</strong>.</p>
+<figure><img src="screenshots/workshop6/01-welcome-desktop.png"><figcaption>Figure 7 — Welcome page (desktop).</figcaption></figure>
+<figure><img src="screenshots/workshop6/04-dashboard-desktop.png"><figcaption>Figure 8 — Dashboard (desktop) with highlighted active navigation item.</figcaption></figure>
+<figure><img class="mobile-img" src="screenshots/workshop6/14-dashboard-mobile.png"><figcaption>Figure 9 — Dashboard (mobile): hamburger navigation, stacked stat cards.</figcaption></figure>
+<figure><img src="screenshots/workshop6/16-students-tablet.png"><figcaption>Figure 10 — Student listing (tablet, 768px) with live search and pagination.</figcaption></figure>
+
+<h2>12. Testing and Results</h2>
+<table>
+<tr><th>Check</th><th>Result</th></tr>
+<tr><td><code>npm install</code> (Node v26.14.0, npm 11.21.3)</td><td class="ok">Passed — 103 packages audited, 0 vulnerabilities</td></tr>
+<tr><td>Temporary Tailwind heading test + <code>npm run build</code></td><td class="ok">Passed — test classes found in built CSS; heading removed afterwards; production build succeeds (app CSS ≈ 67 kB)</td></tr>
+<tr><td><code>php artisan route:list</code></td><td class="ok">Passed — 28 routes listed, unchanged</td></tr>
+<tr><td><code>php artisan test</code></td><td class="ok"><strong>94 passed (349 assertions)</strong> — Auth, Course CRUD, Student CRUD, search, data/pagination, authorization and dashboard suites</td></tr>
+<tr><td>Browser: login / logout / success alerts</td><td class="ok">Passed — performed manually in the browser (see Screenshots 2, 11)</td></tr>
+<tr><td>Browser: invalid form submission</td><td class="ok">Passed — error summary + per-field messages shown (Screenshot 11)</td></tr>
+<tr><td>Browser: responsive overflow check (10 pages × 3 viewports)</td><td class="ok">Passed — 30/30, no horizontal overflow</td></tr>
+<tr><td>Registration, course/student create &amp; edit (valid submissions)</td><td>Covered by the automated Pest feature suites above (94 tests); pages were also rendered and screenshotted in the browser at all three viewports</td></tr>
+<tr><td>Existing JavaScript (live search, student pagination, sidebar)</td><td class="ok">Passed — exercised in the browser (students tablet screenshot) and covered by feature tests; no JS-facing attributes were changed</td></tr>
+</table>
+<p><strong>Errors encountered and fixed:</strong> (1) Node was not on the WSL PATH — located the existing nvm installation and used it without adding new dependencies. (2) While capturing the validation screenshot, the automation initially clicked the sidebar logout submit button instead of the form button (both are <code>type="submit"</code>); the shot was re-taken targeting the “Create Course” button, which correctly produced the validation-errors screenshot. No application defects were found.</p>
+
+<h3>Files modified for Workshop 6</h3>
+<table>
+<tr><th>File</th><th>Change</th></tr>
+<tr><td><code>resources/css/app.css</code></td><td>Workshop <code>@import</code>/<code>@source</code> header normalised; <code>cursor-pointer</code> added to buttons/pagination</td></tr>
+<tr><td><code>resources/views/layouts/app.blade.php</code></td><td>Full-height flex column + light background; <code>flex-1</code> main; footer in both layouts; “Workshop 6” label; logout pointer cursor</td></tr>
+<tr><td><code>resources/views/components/footer.blade.php</code></td><td><strong>New</strong> — shared footer component</td></tr>
+<tr><td><code>resources/views/components/navbar.blade.php</code></td><td>Link container to <code>flex flex-col gap-1</code> (logic untouched)</td></tr>
+<tr><td><code>resources/views/course/create.blade.php</code>, <code>course/edit.blade.php</code>, <code>student/create.blade.php</code>, <code>student/edit.blade.php</code></td><td>Form panels limited to <code>mx-auto w-full max-w-3xl</code></td></tr>
+<tr><td><code>resources/views/course/detail.blade.php</code>, <code>student/detail.blade.php</code></td><td>Table → responsive <code>grid-cols-1 md:grid-cols-2</code> card layout (all fields/badges preserved)</td></tr>
+<tr><td><code>package-lock.json</code></td><td>Project name corrected by <code>npm install</code> (<code>laravel-temp</code> → <code>6CS056-Workshop</code>)</td></tr>
+</table>
+<p>Listing pages, authentication pages, welcome page and dashboard already satisfied the workshop requirements (verified in the browser) and required no changes. Note on paths: this project uses <code>resources/views/layouts/app.blade.php</code> (not <code>components/layouts/…</code>), singular <code>course/</code> and <code>student/</code> view folders, and Tailwind component classes instead of separate form Blade components — the workshop tasks were applied to these equivalent locations.</p>
+
+<figure><img src="screenshots/workshop6/07-course-create-desktop.png"><figcaption>Figure 11 — Create Course form (desktop): centred max-width white panel.</figcaption></figure>
+<figure><img class="mobile-img" src="screenshots/workshop6/15-course-create-mobile.png"><figcaption>Figure 12 — Create Course form (mobile): full-width panel, stacked fields and buttons.</figcaption></figure>
+<figure><img src="screenshots/workshop6/11-validation-errors-desktop.png"><figcaption>Figure 13 — Server validation: summary alert with per-field red messages.</figcaption></figure>
+<figure><img src="screenshots/workshop6/03-register-desktop.png"><figcaption>Figure 14 — Register page (desktop).</figcaption></figure>
+<figure><img src="screenshots/workshop6/06-students-desktop.png"><figcaption>Figure 15 — Student listing (desktop) with sequential S.N. numbering and pagination.</figcaption></figure>
+<figure><img src="screenshots/workshop6/09-student-detail-desktop.png"><figcaption>Figure 16 — Student detail (desktop), two-column grid.</figcaption></figure>
+<figure><img src="screenshots/workshop6/10-student-create-desktop.png"><figcaption>Figure 17 — Create Student form (desktop).</figcaption></figure>
+
+<h2>13. Conclusion</h2>
+<p>Workshop 6 is complete. The Training Institute Management System is now styled consistently with Tailwind CSS v4 across the shared layout, navigation, footer, alerts, buttons, forms, listings, detail pages and authentication pages, and it adapts cleanly to mobile, tablet and desktop screens with no horizontal overflow. All pre-existing Laravel functionality was preserved — verified by the full automated test suite (94 tests passing), a successful production asset build, and manual browser checks of login, logout, validation and responsive behaviour at three viewport sizes.</p>
+
+<p class="meta">Git: branch <code>Workshop6</code>, commit “Add Tailwind CSS styling to application”. Screenshots: <code>docs/screenshots/workshop6/</code> (17 genuine captures of the running application at 1440px desktop, 768px tablet and 390px mobile widths).</p>
+
+</body>
+</html>
