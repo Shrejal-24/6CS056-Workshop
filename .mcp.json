@@ -4,7 +4,7 @@
             "command": "wsl.exe",
             "args": [
                 "/usr/bin/php8.3",
-                "/home/bic/6CS056/laravel-temp/artisan",
+                "/home/bic/6CS056/6CS056-Workshop/artisan",
                 "boost:mcp"
             ]
         }
